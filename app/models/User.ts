@@ -1,4 +1,4 @@
-// models/User.ts
+
 import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema({
@@ -14,7 +14,7 @@ const UserSchema = new mongoose.Schema({
   role: {
     type: String,
     enum: ["admin", "finance", "staff"],
-    default: "staff", // Default role is staff
+    default: "staff",
   },
   createdAt: {
     type: Date,

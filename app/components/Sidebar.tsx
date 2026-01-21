@@ -66,7 +66,7 @@ export default function Sidebar() {
             );
           })}
 
-          {/* Admin Section - Show for admin or finance */}
+          {/* Admin Sectione */}
           {(userRole === "admin" || userRole === "finance") && (
             <>
               <div className="pt-4 pb-2">
@@ -89,7 +89,7 @@ export default function Sidebar() {
           )}
         </nav>
 
-        {/* Footer Profile Section */}
+        {/* Profile */}
         <div className="p-4 bg-slate-50 border-t border-slate-200">
           <div className={`flex items-center gap-3 p-2 rounded-2xl transition-all ${!isOpen && "justify-center"}`}>
             <div className="h-10 w-10 rounded-full bg-linear-to-tr from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-sm flex-shrink-0">

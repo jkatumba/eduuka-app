@@ -1,9 +1,8 @@
 "use client";
 
 import { Wallet, AlertCircle, PieChart } from "lucide-react";
-import { Sale } from "@/app/types/expenses"; // Ensure you import Sale type
+import { Sale } from "@/app/types/expenses"; 
 
-// FIX: Change prop name from 'expenses' to 'sales'
 export default function SalesStats({ sales = [] }: { sales: Sale[] }) {
   
   // Calculate Total Verified Revenue
@@ -11,15 +10,15 @@ export default function SalesStats({ sales = [] }: { sales: Sale[] }) {
     .filter((e) => e.verified)
     .reduce((sum, item) => sum + item.amount, 0);
 
-  // Calculate Pending Value
+  // Pending Value
   const totalPendingValue = sales
     .filter((e) => !e.verified)
     .reduce((sum, item) => sum + item.amount, 0);
 
-  // Calculate Count of Pending items
+  // Count of Pending items
   const pendingCount = sales.filter((e) => !e.verified).length;
 
-  // Calculate Top Selling Category
+  // Top Selling Category
   const categoryTotals: Record<string, number> = {};
   sales.forEach((e) => {
     const cat = e.category || "Uncategorized";

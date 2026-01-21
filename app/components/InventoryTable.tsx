@@ -17,9 +17,9 @@ export default function InventoryTable({
   inventory, onDelete, onEdit, onPrintLabel, searchTerm, setSearchTerm, userRole,
 }: Props) {
   
-  // Normalize role
   const isAdmin = userRole?.toLowerCase() === "admin";
 
+  // filter searched items
   const filtered = inventory.filter(e => {
     const term = searchTerm.toLowerCase();
     const itemMatch = (e.item || "").toLowerCase().includes(term);
@@ -75,7 +75,7 @@ export default function InventoryTable({
                 <td className="p-6 text-right">
                   <div className="flex items-center justify-end gap-3">
                     
-                    {/* QR BUTTON: Visible to everyone */}
+                    {/* Qr button */}
                     <button 
                         onClick={() => onPrintLabel(item)} 
                         className="p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700 rounded-lg transition-colors" 
@@ -84,7 +84,7 @@ export default function InventoryTable({
                       <QrCode className="w-5 h-5" />
                     </button>
 
-                    {/* ADMIN ONLY BUTTONS */}
+                    {/* admin only to edit and delete */}
                     {isAdmin ? (
                       <>
                         <button onClick={() => onEdit(item)} className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg" title="Edit Stock">

@@ -15,6 +15,7 @@ type Props = {
   startWithScanner?: boolean;
 };
 
+// input theme
 const INPUT_STYLE = "w-full px-4 py-2 border border-gray-200 dark:border-slate-600 rounded-lg text-sm bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all";
 
 export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale, inventory, startWithScanner = false }: Props) {
@@ -22,14 +23,13 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
   const [showScanner, setShowScanner] = useState(false);
   const isEditMode = !!editingSale;
 
-  // Form State
   const [selectedItemName, setSelectedItemName] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [unitPrice, setUnitPrice] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
   const [category, setCategory] = useState("Retail");
 
-  // Reset or Initialize Form
+  // init form
   useEffect(() => {
     if (isOpen) {
       if (editingSale) {
@@ -45,11 +45,12 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
         setUnitPrice(0);
         setTotalAmount(0);
         setCategory("Retail");
-        // Open scanner immediately if requested
+        
+        // open qr scanner 
         setShowScanner(startWithScanner);
       }
     } else {
-        // Ensure scanner is off when modal closes
+        // close scanner
         setShowScanner(false);
     }
   }, [isOpen, editingSale, startWithScanner]);
@@ -58,15 +59,16 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
   const selectItem = (itemName: string) => {
     if (!itemName) return;
 
-    // Case insensitive search
+    //  search inventory
     const stockItem = inventory.find(i => i.item.toLowerCase() === itemName.toLowerCase());
     
     if (stockItem) {
-      setSelectedItemName(stockItem.item); // Use exact name from DB
+      setSelectedItemName(stockItem.item); 
       setUnitPrice(stockItem.price);
       setCategory(stockItem.category);
       setTotalAmount(stockItem.price * quantity);
-      setShowScanner(false); // Close camera on success
+      // camera off
+      setShowScanner(false); 
       
     } else {
       alert(`Item "${itemName}" not found in inventory.`);
@@ -120,7 +122,7 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
 
         <div className="overflow-y-auto p-6 space-y-4">
           
-          {/* SCANNER UI */}
+          {/* Qr Scanner */}
           {!isEditMode && (
             <div className="mb-4">
                {!showScanner ? (
@@ -134,7 +136,7 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
                  </button>
                ) : (
                  <div className="relative rounded-lg overflow-hidden bg-black aspect-square">
-                   {/* NEW SCANNER COMPONENT */}
+                   {/* QR Scanner */}
                    <Scanner 
                         onScan={(result) => {
                             if (result && result.length > 0) {
@@ -142,7 +144,6 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
                             }
                         }}
                         onError={(error) => console.log(error)}
-                        // FIX: Removed 'audio' property to satisfy Typescript
                         components={{
                             torch: true, 
                             finder: true 
@@ -188,7 +189,7 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
               )}
             </div>
 
-            {/* Quantity & Amount */}
+            {/* Quantity */}
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Quantity</label>
@@ -203,6 +204,7 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
                   className={INPUT_STYLE} 
                 />
               </div>
+              {/* Amount */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Total Amount</label>
                 <input 
@@ -217,7 +219,7 @@ export default function RecordSaleModal({ isOpen, onClose, onSubmit, editingSale
               </div>
             </div>
 
-            {/* Read-Only Fields */}
+            {/* read only */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Category</label>
               <input name="category" type="text" readOnly value={category} className={`${INPUT_STYLE} bg-gray-100 dark:bg-slate-700 cursor-default`} />

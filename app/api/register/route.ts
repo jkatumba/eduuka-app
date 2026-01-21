@@ -1,8 +1,8 @@
-// app/api/register/route.ts
 import { NextResponse } from "next/server";
 import dbConnect from "../../lib/mongodb";
 import User from "../../models/User";
 import bcrypt from "bcryptjs";
+
 
 export async function POST(req: Request) {
   try {
@@ -26,10 +26,10 @@ export async function POST(req: Request) {
       );
     }
 
-    // Hash password
+    // hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create user (defaults to 'staff' role)
+    // Create user with default staff role
     await User.create({
       email,
       password: hashedPassword,

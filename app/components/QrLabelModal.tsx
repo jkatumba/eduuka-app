@@ -16,12 +16,11 @@ export default function QrLabelModal({ isOpen, onClose, item }: Props) {
 
   if (!isOpen || !item) return null;
 
+  // printing window
   const handlePrint = () => {
-    // 1. Open a new window for printing
     const printWindow = window.open('', '', 'width=600,height=600');
     
     if (printWindow && printRef.current) {
-      // 2. Write the HTML content to the new window
       printWindow.document.write(`
         <html>
           <head>
@@ -72,16 +71,16 @@ export default function QrLabelModal({ isOpen, onClose, item }: Props) {
           </button>
         </div>
 
-        {/* Content (This is what gets copied to the print window) */}
+        {/* Content  */}
         <div className="p-8 flex flex-col items-center justify-center bg-white rounded-b-lg">
           <div ref={printRef} className="flex flex-col items-center w-full">
             
-            {/* The QR Code Value is the Item Name */}
+            {/* QR Code */}
             <div style={{ background: 'white', padding: '0px', height: "auto", maxWidth: 200, width: "100%" }}>
                 <QRCode
                 size={256}
                 style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-                value={item.item} // <--- CRITICAL: This text matches what the scanner reads
+                value={item.item} 
                 viewBox={`0 0 256 256`}
                 />
             </div>
@@ -92,7 +91,7 @@ export default function QrLabelModal({ isOpen, onClose, item }: Props) {
           </div>
         </div>
 
-        {/* Footer Actions */}
+        {/* Action Button */}
         <div className="p-4 bg-gray-50 dark:bg-slate-900 rounded-b-lg flex gap-3">
           <button onClick={onClose} className="flex-1 py-2.5 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700">
             Cancel

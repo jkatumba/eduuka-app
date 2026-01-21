@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react"; // Import NextAuth
+import { signIn } from "next-auth/react"; 
 import { BarChart3, Mail, Lock, ArrowRight, Home, Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
@@ -15,23 +15,24 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const router = useRouter();
 
+
+  // submit login credentials
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
 
     try {
-      // Use NextAuth signIn
       const res = await signIn("credentials", {
         email,
         password,
-        redirect: false, // Prevent auto redirect to handle errors here
+        redirect: false,
       });
 
       if (res?.error) {
         setError("Invalid email or password");
       } else {
-        // Redirect to dashboard on success
+        // redirect to inventory after  login
         router.push("/dash/inventory");
         router.refresh();
       }
@@ -43,9 +44,6 @@ export default function LoginPage() {
   };
 
   return (
-    // ... [Reuse the exact same JSX return from your original code] ...
-    // Note: I am omitting the JSX body here for brevity. 
-    // It remains exactly the same as your provided code.
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -78,7 +76,7 @@ export default function LoginPage() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="text-gray-600 dark:text-gray-400"
           >
-            Sign in to manage your finances
+            Sign in to manage your Duuka
           </motion.p>
         </div>
 

@@ -1,6 +1,14 @@
 "use client";
 
-import { Search, FileText, CheckCircle2, AlertCircle, Trash2, Lock, Edit } from "lucide-react";
+import {
+  Search,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  Trash2,
+  Lock,
+  Edit,
+} from "lucide-react";
 import { Sale } from "@/app/types/expenses";
 
 type Props = {
@@ -14,20 +22,26 @@ type Props = {
 };
 
 export default function SalesTable({
-  sales, onToggleVerify, onDelete, onEdit, searchTerm, setSearchTerm, userRole,
+  sales,
+  onToggleVerify,
+  onDelete,
+  onEdit,
+  searchTerm,
+  setSearchTerm,
+  userRole,
 }: Props) {
-  
   const role = userRole?.toLowerCase() || "staff";
   const isAdmin = role === "admin";
   const isFinance = role === "finance";
   // Staff can only edit if not verified
   const canEdit = (verified: boolean) => isAdmin || (!verified && !isFinance);
 
-  // ... Filter logic remains same ...
-  const filteredSales = sales.filter(item => {
+  const filteredSales = sales.filter((item) => {
     const term = searchTerm.toLowerCase();
-    return (item.item || "").toLowerCase().includes(term) || 
-           (item.category || "").toLowerCase().includes(term);
+    return (
+      (item.item || "").toLowerCase().includes(term) ||
+      (item.category || "").toLowerCase().includes(term)
+    );
   });
 
   return (
@@ -41,7 +55,7 @@ export default function SalesTable({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input
             type="text"
-            placeholder="Search items..." 
+            placeholder="Search items..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10 pr-4 py-2 border border-gray-200 dark:border-slate-600 rounded-lg text-sm bg-gray-50 dark:bg-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 w-full sm:w-64"
@@ -49,7 +63,7 @@ export default function SalesTable({
         </div>
       </div>
 
-<div className="overflow-x-auto">
+      <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead className="bg-gray-50 dark:bg-slate-900/50 text-gray-500 dark:text-gray-400 text-xs uppercase font-semibold">
             <tr>
@@ -64,13 +78,21 @@ export default function SalesTable({
           </thead>
           <tbody className="divide-y divide-gray-200 dark:divide-slate-700">
             {filteredSales.map((item) => (
-              <tr key={item.id} className="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors">
-                {/* ... Data Columns remain same ... */}
-                <td className="p-6 text-sm text-gray-600 dark:text-gray-300">{new Date(item.created_at).toLocaleDateString()}</td>
-                <td className="p-6 font-medium text-gray-900 dark:text-white">{item.item}</td>
+              <tr
+                key={item.id}
+                className="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors"
+              >
+                <td className="p-6 text-sm text-gray-600 dark:text-gray-300">
+                  {new Date(item.created_at).toLocaleDateString()}
+                </td>
+                <td className="p-6 font-medium text-gray-900 dark:text-white">
+                  {item.item}
+                </td>
                 <td className="p-6 text-sm">{item.category}</td>
                 <td className="p-6 text-sm font-bold">{item.quantity}</td>
-                <td className="p-6 font-bold">{item.amount.toLocaleString()} UGX</td>
+                <td className="p-6 font-bold">
+                  {item.amount.toLocaleString()} UGX
+                </td>
                 <td className="p-6">
                   {item.verified ? (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
@@ -82,21 +104,24 @@ export default function SalesTable({
                     </span>
                   )}
                 </td>
-                
+
                 <td className="p-6 text-right">
                   <div className="flex items-center justify-end gap-3">
-                    
-                    {/* EDIT: Admin or (Staff if unverified) */}
+                    {/* edit */}
                     {canEdit(item.verified) && (
-                      <button onClick={() => onEdit(item)} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit Sale">
+                      <button
+                        onClick={() => onEdit(item)}
+                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg"
+                        title="Edit Sale"
+                      >
                         <Edit className="w-5 h-5" />
                       </button>
                     )}
-                    
-                    {/* VERIFY: Admin or Finance */}
-                    {(isAdmin || isFinance) ? (
-                      <button 
-                        onClick={() => onToggleVerify(item.id)} 
+
+                    {/* verify for finance or admin */}
+                    {isAdmin || isFinance ? (
+                      <button
+                        onClick={() => onToggleVerify(item.id)}
                         className={`p-2 rounded-lg transition-colors ${item.verified ? "text-green-600 hover:bg-green-50" : "text-gray-400 hover:text-green-600 hover:bg-green-50"}`}
                         title={item.verified ? "Unverify" : "Verify"}
                       >
@@ -104,13 +129,20 @@ export default function SalesTable({
                       </button>
                     ) : null}
 
-                    {/* DELETE: Strictly Admin */}
+                    {/* delete for Admin only */}
                     {isAdmin ? (
-                       <button onClick={() => onDelete(item.id)} className="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Delete">
-                         <Trash2 className="w-5 h-5" />
-                       </button>
+                      <button
+                        onClick={() => onDelete(item.id)}
+                        className="p-2 text-red-500 hover:bg-red-50 rounded-lg"
+                        title="Delete"
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
                     ) : (
-                      <div className="p-2 text-gray-300 cursor-not-allowed" title="Protected">
+                      <div
+                        className="p-2 text-gray-300 cursor-not-allowed"
+                        title="Protected"
+                      >
                         <Lock className="w-4 h-4" />
                       </div>
                     )}

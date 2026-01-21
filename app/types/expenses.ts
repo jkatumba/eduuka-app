@@ -1,6 +1,5 @@
-// types/expenses.ts
 export interface Sale {
-  id: string; // MongoDB _id
+  id: string; 
   item: string;
   quantity: number;
   amount: number;

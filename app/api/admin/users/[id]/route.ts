@@ -4,14 +4,13 @@ import dbConnect from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
-// 1. Define the type correctly for Next.js 15/16
+
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-// 2. Update the function signature to use Props
+
 export async function PATCH(req: Request, { params }: Props) {
-  // 3. AWAIT the params before using them
   const { id } = await params;
 
   const session = await getServerSession(authOptions);
@@ -30,9 +29,10 @@ export async function PATCH(req: Request, { params }: Props) {
       return NextResponse.json({ message: "Invalid role" }, { status: 400 });
     }
 
+    // connect to database
     await dbConnect();
     
-    // Use 'id' (extracted from await params)
+    // 
     const updatedUser = await User.findByIdAndUpdate(
       id, 
       { role }, 

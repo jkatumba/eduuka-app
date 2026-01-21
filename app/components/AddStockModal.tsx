@@ -11,8 +11,11 @@ type Props = {
   editingItem?: InventoryItem | null;
 };
 
+// input theme
 const INPUT_STYLE = "w-full px-4 py-2 border border-gray-200 dark:border-slate-600 rounded-lg text-sm bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all";
 
+
+// add/edit stock in inventory
 export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }: Props) {
   const [loading, setLoading] = useState(false);
   const isEditMode = !!editingItem;
@@ -20,13 +23,13 @@ export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-
+    // collect stock product data from user
     const formData = new FormData(e.currentTarget);
     const data = {
       item: formData.get('item'),
       description: formData.get('description'),
-      price: formData.get('price'),      // Fixed name
-      quantity: formData.get('quantity'), // Fixed name
+      price: formData.get('price'),      
+      quantity: formData.get('quantity'),
       category: formData.get('category')
     };
 
@@ -49,7 +52,7 @@ export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          {/* Stock Item */}
+          {/* Stock Item name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Item Name</label>
             <input 
@@ -62,7 +65,7 @@ export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }
             />
           </div>
 
-          {/* Category */}
+          {/* Stock item Category */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Category</label>
              <select 
@@ -78,7 +81,7 @@ export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }
             </select>
           </div>
 
-          {/* Price & Units */}
+          {/* Price   */}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Unit Price</label>
@@ -92,6 +95,7 @@ export default function AddStockModal({ isOpen, onClose, onSubmit, editingItem }
                 className={INPUT_STYLE} 
               />
             </div>
+            {/* Units added */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Current Units</label>
               <input 

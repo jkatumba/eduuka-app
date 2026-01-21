@@ -3,17 +3,17 @@ import { getServerSession } from "next-auth";
 import dbConnect from "@/app/lib/mongodb";
 import Sale from "@/app/models/Sale";
 import Inventory from "@/app/models/Inventory";
-// FIX: Import the named export 'authOptions' we created above
 import { authOptions } from "../auth/[...nextauth]/route"; 
 
+// fetch all available sales
 export async function GET() {
   await dbConnect();
   const sales = await Sale.find({}).sort({ created_at: -1 });
   return NextResponse.json(sales);
 }
 
+// make sale if product exist in inventory
 export async function POST(req: Request) {
-  // FIX: Pass authOptions to getServerSession
   const session = await getServerSession(authOptions);
   
   if (!session) {
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const data = await req.json();
     await dbConnect();
 
-    // 1. Check if item exists in Inventory
+    // Check if item exists in Inventory
     const inventoryItem = await Inventory.findOne({ item: data.item });
 
     if (!inventoryItem) {
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Check if enough stock exists
+    // check if enough stock exists
     const quantityToSell = parseInt(data.quantity);
     if (inventoryItem.quantity < quantityToSell) {
       return NextResponse.json(
@@ -43,11 +43,11 @@ export async function POST(req: Request) {
       );
     }
 
-    // 3. Deduct stock
+    // deduct stock
     inventoryItem.quantity -= quantityToSell;
     await inventoryItem.save();
 
-    // 4. Create Sale Record
+    // create Sale Record
     const newSale = await Sale.create({
       ...data,
       created_by: session.user?.email,

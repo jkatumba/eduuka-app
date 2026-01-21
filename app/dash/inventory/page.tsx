@@ -9,7 +9,7 @@ import InventoryStats from "@/app/components/InventoryStats";
 import InventoryTable from "@/app/components/InventoryTable";
 import AddStockModal from "@/app/components/AddStockModal";
 import AlertDialog from "@/app/components/AlertDialog";
-import QrLabelModal from "@/app/components/QrLabelModal"; // <--- IMPORT NEW MODAL
+import QrLabelModal from "@/app/components/QrLabelModal"; 
 
 export default function InventoryPage() {
   const { data: session } = useSession();
@@ -35,7 +35,7 @@ export default function InventoryPage() {
   // @ts-ignore
   const userRole = session?.user?.role || "staff";
 
-  // 1. Fetch Data
+  // fetch inventory items
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -64,7 +64,7 @@ export default function InventoryPage() {
     setAlertConfig({ isOpen: true, title, message, type, onConfirm });
   };
 
-  // 2. Create or Update
+  // 2. Create or Update inventory items
   const handleSave = async (data: any) => {
     try {
       const payload = {
@@ -76,7 +76,7 @@ export default function InventoryPage() {
       };
 
       if (editingItem) {
-        // Update
+        // Update inventory item
         const res = await fetch(`/api/inventory/${editingItem.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -85,7 +85,7 @@ export default function InventoryPage() {
         if (!res.ok) throw new Error("Update failed");
         showAlert("Success", "Stock updated successfully.", "success");
       } else {
-        // Create
+        // Create inventory item
         const res = await fetch("/api/inventory", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -102,11 +102,11 @@ export default function InventoryPage() {
     }
   };
 
-  // 3. Delete
   const handleDeleteClick = (id: string) => {
     showAlert("Delete Item?", "Are you sure? This removes the item from stock permanently.", "danger", () => performDelete(id));
   };
 
+  //  Delete inventory item
   const performDelete = async (id: string) => {
     closeAlert();
     try {
@@ -118,7 +118,7 @@ export default function InventoryPage() {
     }
   };
 
-  // 4. Modal Handlers
+  // edit inventory item
   const handleEdit = (item: InventoryItem) => {
     setEditingItem(item);
     setIsModalOpen(true);
@@ -152,7 +152,7 @@ export default function InventoryPage() {
         userRole={userRole}
       />
 
-      {/* Edit/Create Modal */}
+
       <AddStockModal
         isOpen={isModalOpen}
         onClose={handleModalClose}
@@ -160,7 +160,6 @@ export default function InventoryPage() {
         editingItem={editingItem}
       />
 
-      {/* QR Label Modal */}
       <QrLabelModal 
         isOpen={isLabelModalOpen}
         onClose={() => setIsLabelModalOpen(false)}

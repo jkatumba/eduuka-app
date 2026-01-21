@@ -23,7 +23,7 @@ async function dbConnect() {
       serverSelectionTimeoutMS: 5000, 
     };
 
-    console.log("📡 Connecting to MongoDB...");
+    console.log("Connecting to MongoDB...");
 
     cached.promise = mongoose.connect(MONGODB_URI!, opts)
       .then((mongoose) => {

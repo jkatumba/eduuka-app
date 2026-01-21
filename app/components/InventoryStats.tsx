@@ -3,16 +3,16 @@ import { InventoryItem } from "@/app/types/inventory";
 
 export default function InventoryStats({ inventory }: { inventory: InventoryItem[] }) {
   
-  // 1. Total Value of Stock (Price * Quantity)
+  // total stock value
   const totalValue = inventory.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
-  // 2. Count Unique Items
+  // unique items available
   const uniqueItems = inventory.length;
 
-  // 3. Low Stock (e.g. less than 5 units)
+  // critically low stock (< 5 units)
   const lowStockCount = inventory.filter(i => i.quantity < 5).length;
 
-  // 4. Healthy Stock
+  // healthy stock
   const healthyStockCount = inventory.filter(i => i.quantity >= 5).length;
 
   const formatMoney = (amount: number) =>
@@ -51,7 +51,7 @@ export default function InventoryStats({ inventory }: { inventory: InventoryItem
         </div>
       </div>
 
-      {/* Low Stock Warning */}
+      {/* Critically Low Stock Warning */}
       <div className="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-800/90 backdrop-blur-sm p-6 shadow-lg border border-gray-100 dark:border-slate-700/50">
         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-rose-400/20 to-rose-600/10 rounded-full -mr-16 -mt-16"></div>
         <div className="relative">

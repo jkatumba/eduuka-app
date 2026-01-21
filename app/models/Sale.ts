@@ -4,11 +4,11 @@ import mongoose from "mongoose";
 const SaleSchema = new mongoose.Schema({
   description: { type: String },
   item: { type: String, required: true }, 
-  quantity: { type: Number, default: 1 }, // Added quantity
+  quantity: { type: Number, default: 1 }, 
   amount: { type: Number, required: true },
   category: { type: String, default: "General" },
   verified: { type: Boolean, default: false },
-  created_by: { type: String, required: true }, // Stores email
+  created_by: { type: String, required: true }, 
   created_at: { type: Date, default: Date.now },
 });
 

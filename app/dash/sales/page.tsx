@@ -34,7 +34,7 @@ export default function SalesPage() {
   // @ts-ignore
   const userRole = session?.user?.role || "staff";
 
-  // Fetch Logic (Stays the same)
+
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -71,7 +71,7 @@ export default function SalesPage() {
     setAlertConfig({ isOpen: true, title, message, type, onConfirm });
   };
 
-  // Create/Update Logic (Stays the same)
+  // Create/Update sales
   const handleCreate = async (data: any) => {
     try {
       const payload = {
@@ -107,7 +107,7 @@ export default function SalesPage() {
       
       setIsModalOpen(false);
       setEditingSale(null);
-      setStartWithScanner(false); // Reset scanner state
+      setStartWithScanner(false); 
       fetchData(); 
     } catch (err: any) {
       showAlert("Failed", err.message, "warning");
@@ -139,7 +139,7 @@ export default function SalesPage() {
     setStartWithScanner(false);
   };
 
-  // Verification & Deletion Logic (Stays the same)
+  // (Un)verify slaes
   const handleToggleVerify = async (id: string) => {
     const sale = sales.find((e) => e.id === id);
     if (!sale) return;
@@ -160,7 +160,7 @@ export default function SalesPage() {
   const handleDeleteClick = (id: string) => {
     showAlert("Delete Transaction?", "Deleting a sale does NOT restore stock.", "danger", () => performDelete(id));
   };
-
+  // Delete sale
   const performDelete = async (id: string) => {
     closeAlert();
     try {

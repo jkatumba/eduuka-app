@@ -13,13 +13,13 @@ export default function SignupPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
+  // submit sign up credentials
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
 
     try {
-      // Call our internal API
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -40,6 +40,7 @@ export default function SignupPage() {
     }
   };
 
+  // indicate to user success sign up
   if (success) {
     return (
       <motion.div
@@ -78,9 +79,6 @@ export default function SignupPage() {
   }
 
   return (
-    // ... [Reuse the exact same JSX return from your original code] ...
-    // Note: I am omitting the JSX body here for brevity as it remains identical 
-    // to what you provided, just keeping the updated logic above.
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -178,7 +176,7 @@ export default function SignupPage() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             disabled={isLoading}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 py-3 font-bold text-white shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 py-3 font-bold text-white shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <span>Creating account...</span>
@@ -190,7 +188,8 @@ export default function SignupPage() {
             )}
           </motion.button>
         </form>
-
+          
+        {/* sign in for registerd users */}
         <div className="mt-6 space-y-4">
           <p className="text-center text-sm text-gray-600 dark:text-gray-400">
             Already have an account?{" "}
@@ -206,6 +205,7 @@ export default function SignupPage() {
             href="/"
             className="flex items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
           >
+            {/*Go to Home page*/}
             <Home className="h-4 w-4" />
             Back to Home
           </Link>

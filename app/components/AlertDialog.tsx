@@ -1,6 +1,6 @@
 import { X, AlertTriangle, CheckCircle, Info, Trash2 } from "lucide-react";
 
-type AlertType = 'danger' | 'success' | 'info' | 'warning';
+type AlertType = "danger" | "success" | "info" | "warning";
 
 type Props = {
   isOpen: boolean;
@@ -12,16 +12,15 @@ type Props = {
   isLoading?: boolean;
 };
 
-export default function AlertDialog({ 
-  isOpen, 
-  onClose, 
-  onConfirm, 
-  title, 
-  message, 
-  type = 'info',
-  isLoading = false
+export default function AlertDialog({
+  isOpen,
+  onClose,
+  onConfirm,
+  title,
+  message,
+  type = "info",
+  isLoading = false,
 }: Props) {
-  
   if (!isOpen) return null;
 
   // dynamic styles
@@ -57,36 +56,35 @@ export default function AlertDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div className="w-full max-w-sm bg-white dark:bg-slate-800 rounded-lg shadow-xl animate-in fade-in zoom-in duration-200 overflow-hidden">
-        
         {/* Content */}
         <div className="p-6 text-center">
-          <div className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full ${currentStyle.bgIcon}`}>
+          <div
+            className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full ${currentStyle.bgIcon}`}
+          >
             {currentStyle.icon}
           </div>
-          
+
           <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">
             {title}
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            {message}
-          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{message}</p>
         </div>
 
-        {/* Actions */}
+        {/* Action Buttons */}
         <div className="flex border-t border-gray-200 dark:border-slate-700">
           {/* Cancel Button */}
-          <button 
+          <button
             onClick={onClose}
-            className={`flex-1 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors ${!onConfirm ? 'w-full' : ''}`}
+            className={`flex-1 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors ${!onConfirm ? "w-full" : ""}`}
           >
-            {onConfirm ? 'Cancel' : 'Close'}
+            {onConfirm ? "Cancel" : "Close"}
           </button>
-
+          {/* Confirm Button */}
           {onConfirm && (
-            <button 
+            <button
               onClick={onConfirm}
               disabled={isLoading}
-              className={`flex-1 px-4 py-3 text-sm font-medium border-l border-gray-200 dark:border-slate-700 transition-colors ${currentStyle.button} ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+              className={`flex-1 px-4 py-3 text-sm font-medium border-l border-gray-200 dark:border-slate-700 transition-colors ${currentStyle.button} ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
             >
               {isLoading ? "Processing..." : currentStyle.confirmText}
             </button>

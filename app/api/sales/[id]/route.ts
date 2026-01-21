@@ -2,17 +2,16 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import dbConnect from "@/app/lib/mongodb";
 import Sale from "@/app/models/Sale";
-import Inventory from "@/app/models/Inventory"; // Needed for stock restoration
+import Inventory from "@/app/models/Inventory"; 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
-// 1. Define Props with Promise
+
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-// 2. Update PATCH
+// verify sales by finance and admin
 export async function PATCH(req: Request, { params }: Props) {
-  // 3. Await params
   const { id } = await params;
 
   const session = await getServerSession(authOptions);
@@ -23,15 +22,14 @@ export async function PATCH(req: Request, { params }: Props) {
     const body = await req.json();
     await dbConnect();
 
-    // CASE 1: VERIFICATION (Admin or Finance)
+    // Verification
     if (body.hasOwnProperty('verified')) {
       if (role !== "admin" && role !== "finance") {
         return NextResponse.json({ message: "Only Finance can verify sales" }, { status: 403 });
       }
     } 
-    // CASE 2: EDITING DETAILS (Admin or Staff)
     else {
-      // Use 'id'
+   
       const currentSale = await Sale.findById(id);
       
       if (!currentSale) {
@@ -43,7 +41,6 @@ export async function PATCH(req: Request, { params }: Props) {
       }
     }
 
-    // Use 'id'
     const updatedSale = await Sale.findByIdAndUpdate(id, body, { new: true });
     return NextResponse.json(updatedSale);
   } catch (err) {
@@ -51,16 +48,15 @@ export async function PATCH(req: Request, { params }: Props) {
   }
 }
 
-// 4. Update DELETE
+// Delete
 export async function DELETE(req: Request, { params }: Props) {
-  // 5. Await params
   const { id } = await params;
 
   const session = await getServerSession(authOptions);
   // @ts-ignore
   const role = session?.user?.role;
 
-  // STRICT: Only Admin can delete sales
+  // Only Admin can delete sales
   if (role !== "admin") {
     return NextResponse.json({ message: "Access Denied: Admins only" }, { status: 403 });
   }

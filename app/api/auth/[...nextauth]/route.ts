@@ -4,7 +4,7 @@ import dbConnect from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 import bcrypt from "bcryptjs";
 
-// 1. EXPORT this object explicitly so other files can import it
+// get user with the provided credentials
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
