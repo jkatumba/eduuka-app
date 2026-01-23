@@ -4,7 +4,7 @@ import { Plus, QrCode } from "lucide-react";
 
 type Props = {
   onOpenModal: () => void;
-  onQuickScan: () => void; // <--- THIS LINE WAS MISSING
+  onQuickScan: () => void; 
 };
 
 export default function SalesHeader({ onOpenModal, onQuickScan }: Props) {

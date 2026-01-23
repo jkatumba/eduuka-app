@@ -1,4 +1,3 @@
-// models/Sale.ts
 import mongoose from "mongoose";
 
 const SaleSchema = new mongoose.Schema({

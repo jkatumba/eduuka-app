@@ -11,25 +11,6 @@ export interface Sale {
 }
 
 
-
-export type Inventory = {
-  id: string;
-  description: string;
-  unit_price: number;
-  status: 'low' | 'good' | 'high' ;
-  units: number;
-}
-
-
-
-export type BudgetOption = {
-  id: string;
-  department: string;
-  amount: number;
-  used?: number;
-  period?: string;
-};
-
 export type AlertState = {
   isOpen: boolean;
   title: string;
